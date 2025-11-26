@@ -1,0 +1,601 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Play, 
+  Upload, 
+  RotateCw, 
+  TrendingUp, 
+  Zap, 
+  CheckCircle2, 
+  BarChart3, 
+  Layers, 
+  Youtube, 
+  ArrowRight,
+  Menu,
+  X,
+  Clock,
+  Eye,
+  ShieldCheck,
+  HelpCircle,
+  ChevronDown,
+  Lock,
+  Calculator,
+  DollarSign,
+  AlertTriangle,
+  Mail
+} from 'lucide-react';
+
+/* The Creator Copilot - High Voltage Dark Mode Design 
+  Aesthetic: Cyber-Glass, Carbon, Neon Red
+*/
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scanned, setScanned] = useState(false);
+  const [billingCycle, setBillingCycle] = useState('monthly'); // 'monthly' | 'yearly'
+  const [openFaq, setOpenFaq] = useState(null);
+  const [showSticky, setShowSticky] = useState(false);
+
+  // ROI Calculator State
+  const [views, setViews] = useState(10000);
+  const [ctr, setCtr] = useState(4.0);
+  const [rpm, setRpm] = useState(3.50);
+  
+  // Derived ROI Stats
+  const uplift = 1.35; // Assume 35% relative lift
+  const newViews = Math.floor(views * uplift);
+  const lostViews = newViews - views;
+  const lostRevenue = ((lostViews / 1000) * rpm).toFixed(2);
+
+  // Simulate the "Scanner" effect in the hero
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setScanned(prev => !prev);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Handle Scroll for Sticky Bar
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 600) {
+        setShowSticky(true);
+      } else {
+        setShowSticky(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-gray-300 font-sans selection:bg-red-500/30 selection:text-white overflow-x-hidden pb-20 md:pb-0">
+      
+      {/* Background Ambient Glow */}
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-red-600/10 blur-[120px] rounded-full pointer-events-none z-0" />
+      
+      {/* --- Sticky Bottom Bar (Conversion Safety Net) --- */}
+      <div className={`fixed bottom-0 left-0 w-full bg-[#0a0a0a]/90 backdrop-blur-lg border-t border-white/10 z-50 transform transition-transform duration-500 ${showSticky ? 'translate-y-0' : 'translate-y-full'}`}>
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="hidden md:flex flex-col">
+            <span className="text-white font-bold">Stop leaving views on the table.</span>
+            <span className="text-xs text-gray-400">First 2 tests are on the house.</span>
+          </div>
+          <div className="flex items-center gap-4 w-full md:w-auto">
+            <span className="hidden md:inline text-sm text-emerald-400 font-mono flex items-center gap-1">
+              <ShieldCheck size={14} /> No Credit Card
+            </span>
+            <button className="flex-1 md:flex-none bg-red-600 hover:bg-red-500 text-white px-6 py-3 rounded-lg font-bold shadow-[0_0_20px_rgba(220,38,38,0.4)] transition-all whitespace-nowrap">
+              Start My Free Test
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* --- Navigation --- */}
+      <nav className="fixed top-0 w-full z-50 border-b border-white/5 bg-[#050505]/80 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          
+          {/* Logo: The North Star (Premium/Creator) */}
+          <div className="flex items-center gap-3 group cursor-pointer">
+            <div className="relative w-8 h-8 flex items-center justify-center">
+               <div className="absolute inset-0 bg-red-500/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+               <svg viewBox="0 0 24 24" className="w-8 h-8 text-white relative z-10 drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]" fill="currentColor">
+                 <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" />
+               </svg>
+               <div className="absolute inset-0 border border-white/10 rotate-45 scale-75 opacity-50" />
+            </div>
+            <span className="text-lg font-bold tracking-tight text-white">
+              The Creator <span className="text-red-500 font-black">Copilot</span>
+            </span>
+            <span className="px-2 py-0.5 text-[10px] font-bold bg-white/10 rounded-full border border-white/10 uppercase tracking-widest text-white/60">Beta</span>
+          </div>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#how-it-works" className="hover:text-white transition-colors">How it Works</a>
+            <a href="#comparison" className="hover:text-white transition-colors">Why Us?</a>
+            <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
+            <button className="bg-red-600 hover:bg-red-500 text-white px-5 py-2 rounded-lg font-semibold transition-all shadow-[0_0_20px_rgba(220,38,38,0.3)] hover:shadow-[0_0_30px_rgba(220,38,38,0.5)] flex items-center gap-2">
+              <Play size={18} fill="currentColor" />
+              Start My Free Test
+            </button>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button className="md:hidden text-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+
+        {/* Mobile Nav Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute w-full bg-[#0a0a0a] border-b border-white/10 p-6 flex flex-col gap-4">
+             <a href="#how-it-works" className="block py-2 text-white">How it Works</a>
+             <a href="#comparison" className="block py-2 text-white">Why Us?</a>
+             <a href="#pricing" className="block py-2 text-white">Pricing</a>
+             <button className="w-full bg-red-600 text-white py-3 rounded-lg font-bold">Start My Free Test</button>
+          </div>
+        )}
+      </nav>
+
+      {/* --- Hero Section --- */}
+      <header className="relative pt-32 pb-20 px-6 z-10">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+          
+          {/* Copy */}
+          <div className="space-y-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/30 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider animate-pulse">
+               <ShieldCheck size={14} /> 100% YouTube TOS Compliant
+            </div>
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1]">
+              The Scientific Path to <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-500">Viral.</span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-400 max-w-lg leading-relaxed">
+              Stop guessing what clicks. Automate A/B testing for your YouTube thumbnails and boost CTR with 95% statistical confidence.
+            </p>
+            
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <button className="bg-white text-black px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                  Start My Free Test 
+                  <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
+                </button>
+                <div className="flex flex-col">
+                  <span className="text-sm font-semibold text-white">
+                    Claim your 2 Free Tests.
+                  </span>
+                  <span className="text-xs text-gray-400">
+                    No credit card required. Cancel anytime.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Visual: The 3D Scanner HUD */}
+          <div className="relative h-[400px] w-full flex items-center justify-center perspective-1000">
+            {/* Ambient Glow behind cards */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-red-900/20 to-purple-900/20 blur-3xl rounded-full" />
+            
+            {/* Comparison Container */}
+            <div className="relative w-full max-w-md aspect-video bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl p-4 overflow-hidden shadow-2xl">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-50 animate-pulse" />
+              
+              <div className="flex gap-4 h-full">
+                {/* Variant A (Loser) */}
+                <div className={`flex-1 bg-gray-900 rounded-lg relative overflow-hidden transition-all duration-700 ${scanned ? 'opacity-30 scale-95 grayscale' : 'opacity-100'}`}>
+                   <div className="absolute inset-0 bg-gray-800 animate-pulse flex items-center justify-center">
+                      <span className="text-gray-700 text-xs font-mono">Original.JPG</span>
+                   </div> 
+                   <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-1 rounded text-xs font-mono text-red-400 border border-red-500/30">
+                     CTR: 4.2%
+                   </div>
+                </div>
+
+                {/* Variant B (Winner) */}
+                <div className={`flex-1 bg-gray-900 rounded-lg relative overflow-hidden transition-all duration-700 border-2 ${scanned ? 'border-emerald-500 shadow-[0_0_30px_rgba(16,185,129,0.2)] scale-105 z-10' : 'border-transparent'}`}>
+                   <div className="absolute inset-0 bg-gray-700 flex items-center justify-center">
+                      <span className="text-gray-500 text-xs font-mono">Variant_B.JPG</span>
+                   </div> 
+                   <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-1 rounded text-xs font-mono text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                     <TrendingUp size={12} /> CTR: 5.8%
+                   </div>
+                   
+                   {/* Winner Badge */}
+                   <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-emerald-500 text-black font-black px-3 py-1 rounded rotate-[-12deg] shadow-lg transition-opacity duration-500 ${scanned ? 'opacity-100' : 'opacity-0'} text-center whitespace-nowrap`}>
+                     WINNER <br/>
+                     <span className="text-[8px] font-mono">+1,200 VIEWS</span>
+                   </div>
+                </div>
+              </div>
+
+              {/* HUD Elements */}
+              <div className="absolute bottom-4 left-0 w-full px-4 flex justify-between items-center font-mono text-[10px] text-gray-500 uppercase tracking-widest">
+                 <span>Confidence: {scanned ? <span className="text-emerald-500">99.2%</span> : 'Calculating...'}</span>
+                 <span>Sample: 12,402 Imp</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      {/* --- How It Works --- */}
+      <section id="how-it-works" className="py-24 relative border-t border-white/5 bg-gradient-to-b from-[#050505] to-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-white mb-4">Setup faster than uploading.</h2>
+            <p className="text-gray-400">Complete automated workflows in under 60 seconds.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 relative mb-16">
+            {/* Connecting Line (Desktop) */}
+            <div className="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-gray-800 via-red-900 to-gray-800 z-0" />
+
+            {/* Step 1 */}
+            <div className="relative z-10 group">
+              <div className="w-24 h-24 mx-auto bg-[#111] border border-white/10 rounded-2xl flex items-center justify-center mb-6 shadow-xl group-hover:border-red-500/50 transition-colors duration-500">
+                <Zap className="text-red-500 w-10 h-10" />
+              </div>
+              <h3 className="text-xl font-bold text-white text-center mb-3">Connect Your Channel</h3>
+              <p className="text-sm text-gray-400 text-center px-4 leading-relaxed">
+                Official YouTube OAuth. We want upload rights, not your soul. No shady permissions—just the keys to fix your CTR.
+              </p>
+            </div>
+
+            {/* Step 2 */}
+            <div className="relative z-10 group">
+              <div className="w-24 h-24 mx-auto bg-[#111] border border-white/10 rounded-2xl flex items-center justify-center mb-6 shadow-xl group-hover:border-red-500/50 transition-colors duration-500 delay-100">
+                <Upload className="text-red-500 w-10 h-10" />
+              </div>
+              <h3 className="text-xl font-bold text-white text-center mb-3">Drop Thumbnail Variants</h3>
+              <p className="text-sm text-gray-400 text-center px-4 leading-relaxed">
+                Don't overcomplicate it. Upload your <span className="text-white font-semibold">top 2 concepts (A vs B)</span>. We run a strict head-to-head battle to find the definitive winner.
+              </p>
+            </div>
+
+            {/* Step 3 */}
+            <div className="relative z-10 group">
+              <div className="w-24 h-24 mx-auto bg-[#111] border border-white/10 rounded-2xl flex items-center justify-center mb-6 shadow-xl group-hover:border-red-500/50 transition-colors duration-500 delay-200">
+                <RotateCw className="text-red-500 w-10 h-10 animate-spin-slow" />
+              </div>
+              <h3 className="text-xl font-bold text-white text-center mb-3">Auto-Switch</h3>
+              <p className="text-sm text-gray-400 text-center px-4 leading-relaxed">
+                We take the graveyard shift. We auto-swap every 12 hours, ping you on every change, and <span className="text-white font-semibold">notify you the second a winner is found.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- ROI Calculator (Hardcore Conversion Section) --- */}
+      <section className="py-24 px-6 bg-[#080808] border-y border-white/5 relative overflow-hidden">
+        {/* Background Gradients */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-900/10 blur-[100px] rounded-full pointer-events-none" />
+        
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
+          <div>
+             <div className="inline-flex items-center gap-2 mb-6 text-red-500 font-bold tracking-widest uppercase text-xs">
+                <AlertTriangle size={14} /> The Cost of Inaction
+             </div>
+             <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+               It costs you money <br/> <span className="text-red-500">NOT</span> to test.
+             </h2>
+             <p className="text-lg text-gray-400 mb-8 leading-relaxed">
+               Typical improvements fall around <strong className="text-white">3–10% absolute CTR increase</strong> on winning variants, with occasional <strong className="text-white">15–35% gains</strong> in strong tests.
+               <br/><br/>
+               Use the calculator to see what you are currently losing by using your gut instead of data.
+             </p>
+             <button className="bg-white text-black px-8 py-4 rounded-xl font-bold hover:bg-gray-200 transition-colors flex items-center gap-2">
+               Stop Losing Views <ArrowRight size={20}/>
+             </button>
+          </div>
+
+          {/* Calculator UI */}
+          <div className="bg-[#111] border border-white/10 rounded-3xl p-8 shadow-2xl">
+             <div className="flex items-center gap-3 mb-8 pb-8 border-b border-white/5">
+                <Calculator className="text-gray-400" />
+                <h3 className="text-xl font-bold text-white">Viral Potential Calculator</h3>
+             </div>
+             
+             <div className="space-y-6 mb-8">
+               <div>
+                 <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Monthly Views (Average Video)</label>
+                 <input 
+                   type="range" min="1000" max="500000" step="1000" 
+                   value={views} onChange={(e) => setViews(Number(e.target.value))}
+                   className="w-full accent-red-600 h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer mb-2"
+                 />
+                 <div className="flex justify-between text-white font-mono bg-black/50 p-3 rounded-lg border border-white/10">
+                    <span>{views.toLocaleString()} views</span>
+                 </div>
+               </div>
+
+               <div>
+                 <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Current CTR (%)</label>
+                 <input 
+                   type="range" min="1.0" max="15.0" step="0.1" 
+                   value={ctr} onChange={(e) => setCtr(Number(e.target.value))}
+                   className="w-full accent-blue-600 h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer mb-2"
+                 />
+                 <div className="flex justify-between text-white font-mono bg-black/50 p-3 rounded-lg border border-white/10">
+                    <span>{ctr.toFixed(1)}%</span>
+                 </div>
+               </div>
+
+               <div>
+                 <label className="block text-xs font-bold text-gray-500 uppercase mb-2">RPM (Est. Revenue per 1k views)</label>
+                 <div className="flex items-center gap-2 text-white font-mono bg-black/50 p-3 rounded-lg border border-white/10">
+                    <span className="text-gray-500">$</span>
+                    <input 
+                      type="number" 
+                      value={rpm} onChange={(e) => setRpm(Number(e.target.value))}
+                      className="bg-transparent w-full focus:outline-none"
+                    />
+                 </div>
+               </div>
+             </div>
+
+             {/* Results Box */}
+             <div className="bg-gradient-to-br from-red-900/20 to-black border border-red-500/30 rounded-2xl p-6">
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <span className="text-xs text-red-300 block mb-1">Missed Views</span>
+                    <span className="text-2xl font-black text-white">+{lostViews.toLocaleString()}</span>
+                  </div>
+                  <div>
+                    <span className="text-xs text-emerald-300 block mb-1">Lost Revenue</span>
+                    <span className="text-2xl font-black text-white flex items-center gap-1">
+                      <DollarSign size={18} className="text-emerald-500"/>{lostRevenue}
+                    </span>
+                  </div>
+                </div>
+                <div className="text-[10px] text-gray-500 font-mono text-center pt-4 border-t border-white/10">
+                   *Based on a typical 35% Copilot uplift
+                </div>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- Why Us Section (New) --- */}
+      <section id="comparison" className="py-24 px-6 bg-[#050505] border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-6">The only hack that actually works.</h2>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">Stop blaming the algorithm. Feed it what it wants. We built the engine that turns good videos into viral monsters.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            
+            {/* Feature 1: The 'Why Test' Value Prop (New) */}
+            <div className="bg-[#0a0a0a] border border-white/10 p-8 rounded-3xl hover:border-red-500/30 transition-colors duration-300 relative overflow-hidden group">
+               <div className="absolute top-0 right-0 w-32 h-32 bg-red-600/10 blur-[50px] rounded-full pointer-events-none group-hover:bg-red-600/20 transition-all" />
+               <div className="w-14 h-14 bg-red-900/20 rounded-2xl flex items-center justify-center mb-6 text-red-500 relative z-10">
+                <TrendingUp size={28} />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-3 relative z-10">The Viral Multiplier.</h3>
+              <p className="text-gray-400 leading-relaxed relative z-10">
+                A 10% boost in CTR doesn't just get you 10% more views. It triggers the algorithm to push you to millions. <strong className="text-white">Testing isn't "optimizing"—it's the difference between a flop and a career-changing banger.</strong>
+              </p>
+            </div>
+
+            {/* Feature 2: Auto Switch */}
+            <div className="bg-[#0a0a0a] border border-white/10 p-8 rounded-3xl hover:border-blue-500/30 transition-colors duration-300 relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 blur-[50px] rounded-full pointer-events-none group-hover:bg-blue-600/20 transition-all" />
+              <div className="w-14 h-14 bg-blue-900/20 rounded-2xl flex items-center justify-center mb-6 text-blue-500 relative z-10">
+                <Clock size={28} />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-3 relative z-10">Set it and Sleep.</h3>
+              <p className="text-gray-400 leading-relaxed relative z-10">
+                Competitors make you log in at odd hours to swap images. We aren't stuck in 2015. <strong className="text-white">We auto-rotate every 12 hours</strong>, day and night, without you lifting a finger. Wake up to a winner.
+              </p>
+            </div>
+
+            {/* Feature 3: 48 Hour Fairness */}
+            <div className="bg-[#0a0a0a] border border-white/10 p-8 rounded-3xl hover:border-emerald-500/30 transition-colors duration-300 relative overflow-hidden group">
+               <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-600/10 blur-[50px] rounded-full pointer-events-none group-hover:bg-emerald-600/20 transition-all" />
+               <div className="w-14 h-14 bg-emerald-900/20 rounded-2xl flex items-center justify-center mb-6 text-emerald-500 relative z-10">
+                <ShieldCheck size={28} />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-3 relative z-10">The 48-Hour Equalizer.</h3>
+              <p className="text-gray-400 leading-relaxed relative z-10">
+                Other tools are biased by time zones. We test across <strong className="text-white">2 full days with equal splits</strong>, ensuring every variant gets its fair share of prime-time traffic. Pure, unpolluted data.
+              </p>
+            </div>
+
+            {/* Feature 4: Deep Metrics */}
+            <div className="bg-[#0a0a0a] border border-white/10 p-8 rounded-3xl hover:border-purple-500/30 transition-colors duration-300 relative overflow-hidden group">
+               <div className="absolute top-0 right-0 w-32 h-32 bg-purple-600/10 blur-[50px] rounded-full pointer-events-none group-hover:bg-purple-600/20 transition-all" />
+               <div className="w-14 h-14 bg-purple-900/20 rounded-2xl flex items-center justify-center mb-6 text-purple-500 relative z-10">
+                <Eye size={28} />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-3 relative z-10">Beyond the Click.</h3>
+              <p className="text-gray-400 leading-relaxed relative z-10">
+                Clickbait gets clicks, but does it get retention? We track <strong className="text-white">CTR, Impressions, and Watch Time</strong>. Stop optimizing for vanity metrics and start optimizing for channel growth.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* --- FAQ / Objection Handling (RESTORED) --- */}
+      <section className="py-24 px-6 bg-[#0a0a0a] border-t border-white/5">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">Skeptical? Good.</h2>
+            <p className="text-gray-400">Here are the answers to the questions you're afraid to ask.</p>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              { q: "Will this get my channel banned?", a: "Absolutely not. We use the official YouTube Partner API. We don't use bots, scripts, or shady hacks. It's 100% compliant with Terms of Service." },
+              { q: "What happens if both thumbnails perform poorly?", a: "We stop the test early. If both variants dip below your channel average, we revert to your original thumbnail instantly to protect your views." },
+              { q: "Do I need a credit card for the free tests?", a: "No. You can run your first 2 tests completely free. We only ask for payment if you decide to keep using the tool for more videos." },
+              { q: "Does changing thumbnails hurt the algorithm?", a: "Quite the opposite. YouTube's algorithm follows the audience. If a new thumbnail gets a higher CTR, the algorithm pushes the video to more people. We simply help you find that higher CTR." }
+            ].map((item, i) => (
+              <div key={i} className="border border-white/10 rounded-xl bg-black overflow-hidden">
+                <button 
+                  onClick={() => toggleFaq(i)}
+                  className="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors"
+                >
+                  <span className="font-semibold text-white">{item.q}</span>
+                  <ChevronDown className={`text-gray-500 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
+                </button>
+                {openFaq === i && (
+                  <div className="p-6 pt-0 text-gray-400 text-sm leading-relaxed border-t border-white/5">
+                    {item.a}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --- Pricing (RESTORED) --- */}
+      <section id="pricing" className="py-24 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+           <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-900/30 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4 animate-pulse">
+               <Zap size={14} /> Limited Time Beta Deal
+            </div>
+            <h2 className="text-3xl font-bold text-white mb-4">Lock in Beta Pricing forever.</h2>
+            <p className="text-gray-400 mb-8">Prices go up after we hit version 1.0. Join now to keep these rates for life.</p>
+            
+            <div className="inline-flex bg-white/5 p-1 rounded-full border border-white/10 relative">
+              <button 
+                onClick={() => setBillingCycle('monthly')}
+                className={`px-6 py-2 rounded-full text-sm font-bold transition-all ${billingCycle === 'monthly' ? 'bg-white text-black shadow-lg' : 'text-gray-400 hover:text-white'}`}
+              >
+                Monthly
+              </button>
+              <button 
+                onClick={() => setBillingCycle('yearly')}
+                className={`px-6 py-2 rounded-full text-sm font-bold transition-all ${billingCycle === 'yearly' ? 'bg-white text-black shadow-lg' : 'text-gray-400 hover:text-white'}`}
+              >
+                Yearly <span className={`${billingCycle === 'yearly' ? 'text-emerald-600' : 'text-emerald-400'} text-[10px] ml-1`}>-20%</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-6">
+            
+            {/* Free Tier */}
+            <div className="flex flex-col h-full p-8 rounded-2xl border border-white/5 bg-[#0a0a0a] hover:bg-white/5 transition-colors">
+               <div>
+                  <h3 className="text-lg font-medium text-gray-400 mb-2">Free</h3>
+                  <div className="text-3xl font-bold text-white mb-6">$0</div>
+                  <ul className="space-y-3 mb-8 text-sm text-gray-400">
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-gray-500"/> 2 Lifetime Tests</li>
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-gray-500"/> 1 Channel</li>
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-gray-500"/> Basic Analytics</li>
+                  </ul>
+               </div>
+               <button className="mt-auto w-full py-3 rounded-lg border border-white/10 text-white font-semibold hover:bg-white hover:text-black transition-colors">Start Free</button>
+            </div>
+
+            {/* Starter Tier - Highlighted */}
+            <div className="flex flex-col h-full p-8 rounded-2xl border border-red-500/30 bg-[#0a0a0a] relative group hover:shadow-[0_0_40px_rgba(220,38,38,0.1)] transition-all transform hover:-translate-y-1">
+               <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-lg flex items-center gap-1 whitespace-nowrap">
+                 <Zap size={10} fill="currentColor"/> BETA OFFER
+               </div>
+               <div>
+                  <h3 className="text-lg font-medium text-red-400 mb-2">Starter</h3>
+                  <div className="flex items-baseline gap-2 mb-1">
+                    <span className="text-lg text-gray-600 line-through decoration-red-500/50">${billingCycle === 'monthly' ? '29' : '24'}</span>
+                    <span className="text-3xl font-bold text-white">
+                      ${billingCycle === 'monthly' ? '9' : '7'}
+                      <span className="text-sm font-normal text-gray-500">/mo</span>
+                    </span>
+                  </div>
+                  {billingCycle === 'yearly' && <div className="text-xs text-emerald-400 mb-1">Billed $84 yearly</div>}
+                  <p className="text-xs text-gray-500 mb-6">For the rising star.</p>
+                  <ul className="space-y-3 mb-8 text-sm text-gray-300">
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-red-500"/> 5 Tests / Month</li>
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-red-500"/> Email Alerts</li>
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-red-500"/> Standard Rotation</li>
+                  </ul>
+               </div>
+               <button className="mt-auto w-full py-3 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-500 transition-colors shadow-lg shadow-red-900/20">Claim Beta Price</button>
+            </div>
+
+            {/* Growth Tier */}
+            <div className="flex flex-col h-full p-8 rounded-2xl border border-white/5 bg-[#0a0a0a] hover:bg-white/5 transition-colors">
+               <div>
+                  <h3 className="text-lg font-medium text-blue-400 mb-2">Growth</h3>
+                  <div className="flex items-baseline gap-2 mb-1">
+                    <span className="text-lg text-gray-600 line-through decoration-gray-500">${billingCycle === 'monthly' ? '59' : '49'}</span>
+                    <span className="text-3xl font-bold text-white">
+                      ${billingCycle === 'monthly' ? '19' : '15'}
+                      <span className="text-sm font-normal text-gray-500">/mo</span>
+                    </span>
+                  </div>
+                  {billingCycle === 'yearly' && <div className="text-xs text-blue-400 mb-1">Billed $180 yearly</div>}
+                  <p className="text-xs text-gray-500 mb-6">For data obsessives.</p>
+                  <ul className="space-y-3 mb-8 text-sm text-gray-400">
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-blue-500"/> 15 Tests / Month</li>
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-blue-500"/> Priority Rotation</li>
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-blue-500"/> Advanced Exports</li>
+                  </ul>
+               </div>
+               <button className="mt-auto w-full py-3 rounded-lg border border-white/10 text-white font-semibold hover:bg-white hover:text-black transition-colors">Claim Beta Price</button>
+            </div>
+
+            {/* Scale Tier */}
+            <div className="flex flex-col h-full p-8 rounded-2xl border border-white/5 bg-[#0a0a0a] hover:border-amber-500/30 transition-colors">
+               <div>
+                  <h3 className="text-lg font-medium text-amber-400 mb-2">Scale</h3>
+                  <div className="flex items-baseline gap-2 mb-1">
+                    <span className="text-lg text-gray-600 line-through decoration-gray-500">${billingCycle === 'monthly' ? '149' : '119'}</span>
+                    <span className="text-3xl font-bold text-white">
+                      ${billingCycle === 'monthly' ? '49' : '39'}
+                      <span className="text-sm font-normal text-gray-500">/mo</span>
+                    </span>
+                  </div>
+                  {billingCycle === 'yearly' && <div className="text-xs text-amber-400 mb-1">Billed $468 yearly</div>}
+                  <p className="text-xs text-gray-500 mb-6">For empires.</p>
+                  <ul className="space-y-3 mb-8 text-sm text-gray-400">
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-amber-500"/> Unlimited Tests</li>
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-amber-500"/> Instant Support</li>
+                    <li className="flex gap-2"><CheckCircle2 size={16} className="text-amber-500"/> API Access</li>
+                  </ul>
+               </div>
+               <a href="mailto:vandana@creatorcopilot.co" className="mt-auto w-full py-3 rounded-lg border border-white/10 text-white font-semibold hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
+                 <Mail size={16} /> Contact Sales
+               </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* --- Footer --- */}
+      <footer className="py-12 border-t border-white/5 bg-black text-sm text-gray-500">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 text-white">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5Z" /></svg>
+            </div>
+            <span className="font-bold text-white">The Creator Copilot</span>
+          </div>
+          <div className="flex gap-6">
+            <a href="mailto:vandana@creatorcopilot.co" className="hover:text-white">Contact: vandana@creatorcopilot.co</a>
+          </div>
+          <div className="flex items-center gap-2 opacity-60">
+            <span>Secured by</span>
+            <span className="text-white font-semibold">Lemon Squeezy</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  );
+};
+
+export default App;
